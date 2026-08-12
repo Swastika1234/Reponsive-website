@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Webpage Layout</title>
+
+    <style>
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        
+        .container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            grid-template-rows: 80px 1fr 60px;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+
+            min-height: 100vh;
+            gap: 10px;
+        }
+
+        header {
+            grid-area: header;
+            background-color: #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        
+        aside {
+            grid-area: sidebar;
+            background-color: #ddd;
+            padding: 20px;
+        }
+
+        aside h2 {
+            margin-bottom: 15px;
+        }
+
+        aside ul {
+            list-style: none;
+        }
+
+        aside li {
+            margin: 12px 0;
+        }
+
+        aside a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        aside a:hover {
+            color: #007bff;
+        }
+
+        
+        main {
+            grid-area: main;
+            background-color: white;
+            padding: 30px;
+        }
+
+        main h2 {
+            margin-bottom: 15px;
+        }
+
+        main p {
+            line-height: 1.6;
+        }
+
+        
+        footer {
+            grid-area: footer;
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        @media (max-width: 768px) {
+
+            .container {
+                display: grid;
+
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr auto;
+
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            aside {
+                padding: 20px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            footer {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        
+        <header>
+            <h1>My Responsive Website</h1>
+        </header>
+
+        
+        <aside>
+            <h2>Menu</h2>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </aside>
+
+        
+        <main>
+            <h2>Welcome to My Website</h2>
+
+            <p>
+                This is the main content area of the webpage.
+                The layout is responsive and adjusts automatically
+                according to the screen size.
+            </p>
+
+            <p>
+                On desktop screens, the sidebar appears beside the
+                main content. On smaller mobile screens, all sections
+                are stacked vertically.
+            </p>
+        </main>
+
+        
+        <footer>
+            <p>&copy; 2026 My Website. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
+
